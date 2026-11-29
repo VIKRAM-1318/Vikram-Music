@@ -50,6 +50,7 @@ import echo.music.iad1tya.ui.screens.search.SearchScreen
 import echo.music.iad1tya.ui.screens.settings.AboutScreen
 import echo.music.iad1tya.ui.screens.settings.AccountSettingsScreen
 import echo.music.iad1tya.ui.screens.settings.AiSettings
+import echo.music.iad1tya.vikram.sound.AdaptiveSoundScreen
 import echo.music.iad1tya.ui.screens.settings.AppIconSettingsScreen
 import echo.music.iad1tya.ui.screens.settings.AppearanceSettings
 import echo.music.iad1tya.ui.screens.settings.BackupAndRestore
@@ -337,6 +338,18 @@ fun NavGraphBuilder.navigationBuilder(
     route = "settings/echo_connect",
   ) {
     EchoConnectSettingsScreen(navController, scrollBehavior)
+  }
+
+  composable(
+    route = "settings/adaptive_sound",
+  ) {
+    // Vikram Music: Adaptive Sound screen. Bluetooth device / hearing profile
+    // and real EQ apply are not wired yet — onApplyEq is a no-op for now.
+    AdaptiveSoundScreen(
+      bluetoothDeviceName = null,
+      hearingProfile = null,
+      onApplyEq = {},
+    )
   }
 
   composable(
