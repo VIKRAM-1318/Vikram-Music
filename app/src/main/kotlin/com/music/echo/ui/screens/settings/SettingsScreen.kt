@@ -165,6 +165,22 @@ fun SettingsScreen(
       }
 
       if (
+        "adaptive sound".contains(searchLower) ||
+          "headphone".contains(searchLower) ||
+          "equalizer".contains(searchLower)
+      ) {
+        add(
+          Material3SettingsItem(
+            isHighlighted = (highlightKey == "Adaptive Sound"),
+            icon = painterResource(R.drawable.equalizer),
+            title = { Text("Adaptive Sound") },
+            description = { Text("Tuned for your headphones — any brand, with presets and contexts") },
+            onClick = { navController.navigate("settings/adaptive_sound") },
+          ),
+        )
+      }
+
+      if (
         aiLyricsText.lowercase().contains(searchLower) ||
           aiLyricsDesc.lowercase().contains(searchLower)
       ) {
