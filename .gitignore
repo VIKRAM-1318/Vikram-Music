@@ -32,8 +32,15 @@ lastfm-empty/build/
 # Kotlin Multiplatform
 /.kotlin
 
-# Logs
+# Logs & local environments
 *.log
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+__pycache__/
+.pytest_cache/
 
 # Reference source repositories (never commit)
 BitChord-main/
